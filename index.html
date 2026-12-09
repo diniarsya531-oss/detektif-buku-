@@ -1,0 +1,1440 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektif Halaman Buku - Markas Petualangan SD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-grad: linear-gradient(-45deg, #bae6fd, #e0f2fe, #99f6e4, #fef08a);
+            --banner-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #38bdf8 100%);
+            --accent: #0284c7;
+            --accent-soft: #e0f2fe;
+            --panel-bg: rgba(255, 255, 255, 0.94);
+            --text-main: #1e293b;
+        }
+
+        body.tema-hutan {
+            --bg-grad: linear-gradient(-45deg, #bbf7d0, #fef08a, #a7f3d0, #fde68a);
+            --banner-grad: linear-gradient(135deg, #15803d 0%, #10b981 55%, #84cc16 100%);
+            --accent: #15803d;
+            --accent-soft: #dcfce7;
+        }
+
+        body.tema-angkasa {
+            --bg-grad: linear-gradient(-45deg, #1e1b4b, #4c1d95, #312e81, #701a75);
+            --banner-grad: linear-gradient(135deg, #5b21b6 0%, #9333ea 55%, #ec4899 100%);
+            --accent: #7c3aed;
+            --accent-soft: #f3e8ff;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-grad);
+            background-size: 400% 400%;
+            animation: gradasiGerak 12s ease infinite;
+            color: var(--text-main);
+            margin: 0;
+            padding: 18px;
+            min-height: 100vh;
+            transition: all 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1120px; margin: 0 auto; }
+
+        /* ANIMASI GRADASI & CUTE */
+        @keyframes gradasiGerak {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes melayang {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(4deg); }
+        }
+        @keyframes goyangDetektif {
+            0%, 100% { transform: rotate(-12deg) scale(1); }
+            50% { transform: rotate(14deg) scale(1.15); }
+        }
+        @keyframes munculMembal {
+            0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+            70% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes bukaLaci {
+            0% { opacity: 0; transform: scaleY(0.85) translateY(-8px); }
+            100% { opacity: 1; transform: scaleY(1) translateY(0); }
+        }
+        @keyframes konfetiJatuh {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .anim-float { display: inline-block; animation: melayang 2.8s ease-in-out infinite; }
+        .anim-search { display: inline-block; animation: goyangDetektif 0.9s ease-in-out infinite; }
+
+        /* PILIHAN TEMA MARKAS */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .tema-btn {
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid #cbd5e1;
+            padding: 7px 15px;
+            border-radius: 99px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .tema-btn:hover { transform: scale(1.08); }
+        .tema-btn.active { border-color: #f59e0b; background: #fef3c7; font-weight: 700; transform: scale(1.05); }
+
+        /* HEADER BANNER + KAPTEN MASKOT */
+        .header-banner {
+            background: var(--banner-grad);
+            color: white;
+            padding: 22px 26px;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .header-banner h1 { font-family: 'Fredoka', sans-serif; font-size: 1.9rem; margin: 0 0 6px 0; }
+        .header-banner p { margin: 0; font-size: 1.02rem; opacity: 0.96; }
+
+        .maskot-box {
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 22px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+        }
+        .maskot-avatar {
+            font-size: 2.7rem;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .maskot-bubble {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        /* GRID UTAMA */
+        .workspace { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+        @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+
+        .panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 26px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        .step-title { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--accent); margin-bottom: 10px; }
+
+        /* TOMBOL KELAS */
+        .kelas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+        .kelas-btn {
+            padding: 12px 8px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+        }
+        .kelas-btn:hover { transform: scale(1.06); }
+        .kelas-btn:active { transform: scale(0.92); }
+        .kelas-btn.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            transform: scale(1.05);
+        }
+
+        /* AREA UPLOAD FOTO */
+        .upload-zone {
+            border: 3px dashed #93c5fd;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 18px;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .upload-zone:hover { background: var(--accent-soft); border-color: var(--accent); transform: scale(1.02); }
+        #previewImg { max-width: 100%; max-height: 250px; border-radius: 14px; margin-top: 12px; display: none; animation: munculMembal 0.4s ease; }
+
+        /* TOMBOL UTAMA */
+        .btn-scan {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-scan:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); }
+        .btn-scan:active:not(:disabled) { transform: scale(0.95); }
+        .btn-scan:disabled { background: #94a3b8; box-shadow: none; }
+
+        /* BAR PROGRES BINTANG */
+        .star-tracker {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            animation: munculMembal 0.4s ease;
+        }
+        .star-title { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: #92400e; }
+        .star-icons { font-size: 1.4rem; letter-spacing: 3px; }
+
+        .empty-state { text-align: center; padding: 50px 20px; color: #64748b; }
+
+        /* KARTU HAMBATAN */
+        .hambatan-card {
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            border-left-width: 10px;
+            background: #ffffff;
+            animation: munculMembal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+            position: relative;
+        }
+        .hambatan-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 22px rgba(0,0,0,0.08); }
+        .lv-ringan { border-left-color: #10b981; background: #f0fdf4; }
+        .lv-sedang { border-left-color: #f59e0b; background: #fffbeb; }
+        .lv-kritis { border-left-color: #ef4444; background: #fef2f2; }
+        .hambatan-card.selesai { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+        .pill-kategori { background: white; padding: 5px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .pill-level { font-size: 0.8rem; font-weight: 700; color: #64748b; }
+        .teks-target { font-size: 1.25rem; font-weight: 800; color: #0f172a; line-height: 1.45; background: rgba(255,255,255,0.85); padding: 12px 14px; border-radius: 14px; }
+        .tap-badge { display: inline-block; margin-top: 10px; font-size: 0.9rem; font-weight: 800; color: var(--accent); }
+
+        /* LACI JEMBATAN */
+        .jembatan-drawer {
+            display: none;
+            margin-top: 16px;
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            border: 2px solid #cbd5e1;
+            cursor: default;
+            transform-origin: top;
+        }
+        .jembatan-drawer.open { display: block; animation: bukaLaci 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        .box-section { margin-bottom: 14px; line-height: 1.55; font-size: 1.02rem; }
+        .box-label { font-family: 'Fredoka', sans-serif; font-size: 1.02rem; color: #059669; margin-bottom: 4px; }
+
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .btn-audio {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-paham {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-paham.done { background: #64748b; cursor: default; }
+        .btn-audio:hover, .btn-paham:hover:not(.done) { transform: scale(1.06); }
+
+        details { margin-top: 12px; background: #f8fafc; padding: 10px 14px; border-radius: 14px; border: 1px solid #e2e8f0; }
+        summary { font-weight: 800; cursor: pointer; font-size: 0.95rem; }
+        .jawaban-isi { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; color: #1e3a8a; font-weight: 600; line-height: 1.5; }
+
+        .konfeti {
+            position: fixed;
+            top: -10px;
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: konfetiJatuh 2.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- PILIHAN SUASANA MARKAS -->
+    <div class="top-bar">
+        <button type="button" class="tema-btn active" onclick="gantiTema('', this)">🌊 Markas Laut</button>
+        <button type="button" class="tema-btn" onclick="gantiTema('tema-hutan', this)">🌿 Markas Rimba</button>
+        <button type="button" class="tema-btn" onclick="gantiTema('tema-angkasa', this)">🚀 Markas Angkasa</button>
+    </div>
+
+    <!-- BANNER + KAPTEN MASKOT -->
+    <div class="header-banner">
+        <div>
+            <h1><span class="anim-float">🔍</span> Detektif Halaman Buku</h1>
+            <p>Cukup foto halaman bukumu, lalu sentuh bagian yang bikin bingung!</p>
+        </div>
+        <div class="maskot-box">
+            <div class="maskot-avatar anim-float" id="maskotEmoji">🐬</div>
+            <div class="maskot-bubble" id="maskotPesan">Halo Detektif! Aku Kapten Lumba. Ayo menyelam dan bedah halaman bukumu!</div>
+        </div>
+    </div>
+
+    <div class="workspace">
+        <!-- PANEL KIRI -->
+        <div class="panel">
+            <div class="step-title">1️⃣ Pilih Kelasmu</div>
+            <div class="kelas-grid">
+                <button type="button" class="kelas-btn" onclick="pilihKelas(1, this)">Kelas 1</button>
+                <button type="button" class="kelas-btn" onclick="pilihKelas(2, this)">Kelas 2</button>
+                <button type="button" class="kelas-btn" onclick="pilihKelas(3, this)">Kelas 3</button>
+                <button type="button" class="kelas-btn active" onclick="pilihKelas(4, this)">Kelas 4</button>
+                <button type="button" class="kelas-btn" onclick="pilihKelas(5, this)">Kelas 5</button>
+                <button type="button" class="kelas-btn" onclick="pilihKelas(6, this)">Kelas 6</button>
+            </div>
+            <input type="hidden" id="kelas" value="4">
+
+            <div class="step-title">2️⃣ Foto Halaman Buku</div>
+            <div class="upload-zone" onclick="document.getElementById('foto').click()">
+                <div style="font-size: 2.5rem;" class="anim-float">📸</div>
+                <div style="font-weight: 800; margin-top: 6px;" id="namaFile">Sentuh di sini untuk pilih foto buku</div>
+                <img id="previewImg" alt="Pratinjau Halaman Buku">
+            </div>
+            <input type="file" id="foto" accept="image/*" style="display:none" onchange="tampilkanPreview(this)">
+            <button class="btn-scan" id="btnScan" onclick="mulaiDiagnosis()">🔎 Periksa Halaman Ini</button>
+        </div>
+
+        <!-- PANEL KANAN -->
+        <div class="panel" id="hasilArea">
+            <div class="empty-state">
+                <div style="font-size: 3.6rem; margin-bottom: 10px;" class="anim-float" id="emptyEmoji">🐬✨</div>
+                <h3 style="margin:0 0 8px 0; color:#334155;">Belum Ada Halaman yang Diperiksa</h3>
+                <p style="margin:0;">Pilih kelasmu dan masukkan foto halaman buku di sebelah kiri.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const infoKategori = {
+        VOCAB: { icon: "📚", nama: "Kosakata Baru" },
+        ABSTRACT: { icon: "💡", nama: "Konsep Abstrak" },
+        LOGIC: { icon: "🧩", nama: "Lompatan Logika" },
+        CHAIN: { icon: "🔗", nama: "Sebab & Akibat" },
+        SCALE: { icon: "📏", nama: "Ukuran / Skala" },
+        SYMBOL: { icon: "🔢", nama: "Simbol & Rumus" }
+    };
+
+    const karakterMarkas = {
+        "": {
+            nama: "Kapten Lumba",
+            idle: "🐬",
+            senang: "🐳",
+            mikir: "🐙",
+            kaget: "🐡",
+            pesta: "🐋",
+            sapa: "Halo Detektif! Aku Kapten Lumba. Ayo menyelam dan bedah halaman bukumu!"
+        },
+        "tema-hutan": {
+            nama: "Kapten Rubah",
+            idle: "🦊",
+            senang: "🦁",
+            mikir: "🦉",
+            kaget: "🐵",
+            pesta: "🐯",
+            sapa: "Selamat datang di Rimba Pengetahuan! Aku Kapten Rubah, siap bantu jelajahi bukumu!"
+        },
+        "tema-angkasa": {
+            nama: "Kapten Astro",
+            idle: "👾",
+            senang: "🤖",
+            mikir: "🛸",
+            kaget: "👽",
+            pesta: "🚀",
+            sapa: "Salam dari galaksi ilmu! Aku Kapten Astro, ayo pecahkan misteri di bukumu!"
+        }
+    };
+
+    let temaAktif = "";
+    let totalMisteri = 0;
+    let statusPaham = [];
+
+    function kapten() {
+        return karakterMarkas[temaAktif];
+    }
+
+    function bunyiPop(frekuensi = 520, durasi = 0.08) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(frekuensi, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(frekuensi * 1.4, ctx.currentTime + durasi);
+            gain.gain.setValueAtTime(0.12, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durasi);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + durasi);
+        } catch (e) {}
+    }
+
+    function bunyiMenang() {
+        bunyiPop(523, 0.1);
+        setTimeout(() => bunyiPop(659, 0.1), 100);
+        setTimeout(() => bunyiPop(784, 0.2), 200);
+    }
+
+    function updateMaskot(emoji, pesan) {
+        const av = document.getElementById('maskotEmoji');
+        av.innerText = emoji;
+        av.style.transform = "scale(1.2) rotate(8deg)";
+        setTimeout(() => av.style.transform = "scale(1) rotate(0deg)", 250);
+        document.getElementById('maskotPesan').innerText = pesan;
+    }
+
+    function gantiTema(namaTema, tombol) {
+        bunyiPop(480, 0.07);
+        temaAktif = namaTema;
+        document.body.className = namaTema;
+        document.querySelectorAll('.tema-btn').forEach(b => b.classList.remove('active'));
+        tombol.classList.add('active');
+
+        const k = kapten();
+        updateMaskot(k.idle, k.sapa);
+        const emptyEmoji = document.getElementById('emptyEmoji');
+        if (emptyEmoji) emptyEmoji.innerText = `${k.idle}✨`;
+    }
+
+    function pilihKelas(angka, tombol) {
+        bunyiPop(560, 0.07);
+        document.getElementById('kelas').value = angka;
+        document.querySelectorAll('.kelas-btn').forEach(b => b.classList.remove('active'));
+        tombol.classList.add('active');
+        const k = kapten();
+        updateMaskot(k.senang, `Siap! ${k.nama} akan menyesuaikan penjelasan khusus untuk jagoan Kelas ${angka} SD!`);
+    }
+
+    function tampilkanPreview(input) {
+        const preview = document.getElementById('previewImg');
+        const label = document.getElementById('namaFile');
+        if (input.files && input.files[0]) {
+            bunyiPop(620, 0.09);
+            label.innerText = input.files[0].name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(input.files[0]);
+            const k = kapten();
+            updateMaskot(k.senang, "Fotonya sudah masuk! Sekarang tekan tombol oranye 'Periksa Halaman Ini' ya!");
+        }
+    }
+
+    function luncurkanKonfeti() {
+        const warna = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
+        for (let i = 0; i < 28; i++) {
+            const k = document.createElement('div');
+            k.className = 'konfeti';
+            k.style.left = Math.random() * 100 + 'vw';
+            k.style.backgroundColor = warna[Math.floor(Math.random() * warna.length)];
+            k.style.animationDuration = (1.5 + Math.random() * 1.2) + 's';
+            document.body.appendChild(k);
+            setTimeout(() => k.remove(), 2800);
+        }
+    }
+
+    function tandaiPaham(index, tombol) {
+        if (statusPaham[index]) return;
+        statusPaham[index] = true;
+        tombol.innerText = "🌟 Sudah Paham!";
+        tombol.classList.add("done");
+        document.getElementById(`card-${index}`).classList.add("selesai");
+
+        const jumlahSelesai = statusPaham.filter(Boolean).length;
+        const sisa = totalMisteri - jumlahSelesai;
+        const bintangTerisi = "⭐".repeat(jumlahSelesai) + "☆".repeat(sisa);
+        document.getElementById('starIcons').innerText = bintangTerisi;
+        document.getElementById('starText').innerText = `Bintang Pemahaman: ${jumlahSelesai} dari ${totalMisteri}`;
+
+        bunyiMenang();
+        luncurkanKonfeti();
+
+        const k = kapten();
+        if (sisa === 0) {
+            updateMaskot(k.pesta, `LUAR BIASA! ${k.nama} bangga sekali, semua bagian sulit sudah kamu taklukkan!`);
+        } else {
+            updateMaskot(k.senang, `Hebat! Dapat 1 bintang! Tinggal ${sisa} kotak lagi untuk ditaklukkan!`);
+        }
+    }
+
+    async function mulaiDiagnosis() {
+        const fileInput = document.getElementById('foto');
+        const kelas = document.getElementById('kelas').value;
+        const btn = document.getElementById('btnScan');
+        const hasilArea = document.getElementById('hasilArea');
+        const k = kapten();
+
+        if (!fileInput.files.length) {
+            updateMaskot(k.kaget, "Ups, foto halaman bukunya belum dipilih! Sentuh kotak foto dulu ya.");
+            alert("Pilih foto halaman bukunya dulu ya!");
+            return;
+        }
+
+        bunyiPop(440, 0.1);
+        btn.disabled = true;
+        btn.innerText = "⏳ Sedang membedah halaman...";
+        updateMaskot(k.mikir, `Tunggu sebentar ya, ${k.nama} sedang meneropong kalimat yang tersembunyi...`);
+        hasilArea.innerHTML = `<div class="empty-state"><div style="font-size:3.5rem;" class="anim-search">${k.mikir}</div><h3>${k.nama} sedang mencari bagian yang bikin bingung...</h3></div>`;
+
+        const formData = new FormData();
+        formData.append("kelas_sd", kelas);
+        formData.append("foto_halaman", fileInput.files[0]);
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/diagnosis", {
+                method: "POST",
+                body: formData
+            });
+            if (!response.ok) throw new Error("Gagal memproses gambar. Pastikan server PowerShell menyala.");
+            const data = await response.json();
+
+            totalMisteri = data.daftar_hambatan.length;
+            statusPaham = new Array(totalMisteri).fill(false);
+
+            if (totalMisteri === 0) {
+                bunyiMenang();
+                updateMaskot(k.pesta, "Wah, halaman ini bahasanya sudah sangat mudah untukmu!");
+                hasilArea.innerHTML = `<div class="empty-state"><div style="font-size:3.5rem;" class="anim-float">🎉</div><h3>Halaman ini bahasanya sudah ramah untuk Kelas ${kelas} SD!</h3></div>`;
+            } else {
+                bunyiPop(660, 0.12);
+                updateMaskot(k.senang, `Ketemu ${totalMisteri} bagian menarik! Sentuh kotaknya satu per satu untuk kumpulkan bintang!`);
+                let html = `
+                <div class="star-tracker">
+                    <div class="star-title" id="starText">Bintang Pemahaman: 0 dari ${totalMisteri}</div>
+                    <div class="star-icons" id="starIcons">${"☆".repeat(totalMisteri)}</div>
+                </div>
+                <div class="step-title" style="margin-bottom:14px;">🎯 Sentuh Kotak Kalimat di Bawah Ini:</div>`;
+
+                data.daftar_hambatan.forEach((item, index) => {
+                    let warna = "lv-sedang";
+                    if (item.tingkat <= 2) warna = "lv-ringan";
+                    else if (item.tingkat >= 4) warna = "lv-kritis";
+
+                    const kat = infoKategori[item.kategori] || { icon: "📌", nama: item.kategori };
+                    const teksSuara = `${item.jembatan}. Contohnya: ${item.contoh_konkret}`.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    const delay = index * 0.12;
+
+                    html += `
+                    <div class="hambatan-card ${warna}" id="card-${index}" style="animation-delay: ${delay}s" onclick="toggleKartu(${index})">
+                        <div class="card-top">
+                            <span class="pill-kategori">${kat.icon} ${kat.nama}</span>
+                            <span class="pill-level">Level Tantangan: ${item.tingkat}/5</span>
+                        </div>
+                        <div class="teks-target">"${item.teks}"</div>
+                        <div class="tap-badge" id="hint-${index}">👆 Sentuh kotak ini untuk membuka jembatan pemahaman</div>
+
+                        <div class="jembatan-drawer" id="drawer-${index}" onclick="event.stopPropagation()">
+                            <div class="box-section">
+                                <div class="box-label">🌉 Jembatan Pemahaman:</div>
+                                <div>${item.jembatan}</div>
+                            </div>
+                            <div class="box-section">
+                                <div class="box-label">🧸 Contoh Sehari-hari:</div>
+                                <div>${item.contoh_konkret}</div>
+                            </div>
+                            <div class="btn-row">
+                                <button type="button" class="btn-audio" onclick="bacakanTeks('${teksSuara}')">🔊 Dengarkan</button>
+                                <button type="button" class="btn-paham" onclick="tandaiPaham(${index}, this)">⭐ Aku Sudah Paham!</button>
+                            </div>
+                            <details>
+                                <summary style="color:#1d4ed8;">✅ Lihat Langkah Pengerjaan & Jawaban</summary>
+                                <div class="jawaban-isi">${item.langkah_dan_jawaban}</div>
+                            </details>
+                            <details>
+                                <summary style="color:#475569;">👨‍👩‍👧 Catatan Pendamping (Orang Tua / Guru)</summary>
+                                <div class="jawaban-isi" style="color:#334155; font-weight:500;">
+                                    <p style="margin:0 0 6px 0;"><strong>Titik Putus:</strong> ${item.alasan}</p>
+                                    <p style="margin:0;"><strong>Prasyarat Hilang:</strong> ${item.prasyarat_hilang}</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>`;
+                });
+                hasilArea.innerHTML = html;
+            }
+        } catch (err) {
+            updateMaskot(k.kaget, "Aduh, mesin detektif di PowerShell belum menyala. Nyalakan dulu ya!");
+            hasilArea.innerHTML = `<div class="empty-state" style="color:#dc2626;"><h3>⚠️ Terjadi Kesalahan</h3><p>${err.message}</p></div>`;
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "🔎 Periksa Halaman Ini";
+        }
+    }
+
+    function toggleKartu(index) {
+        bunyiPop(500, 0.06);
+        const drawer = document.getElementById(`drawer-${index}`);
+        const hint = document.getElementById(`hint-${index}`);
+        drawer.classList.toggle("open");
+        hint.innerText = drawer.classList.contains("open")
+            ? "🔽 Sentuh bagian atas kartu untuk menutup"
+            : "👆 Sentuh kotak ini untuk membuka jembatan pemahaman";
+    }
+
+    let pemutarSuara = null;
+    async function bacakanTeks(kalimat) {
+        if (pemutarSuara) {
+            pemutarSuara.pause();
+            pemutarSuara = null;
+        }
+        window.speechSynthesis.cancel();
+        try {
+            const res = await fetch('http://127.0.0.1:8000/api/suara', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ teks: kalimat })
+            });
+            if (!res.ok) throw new Error('Gagal memuat suara AI');
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            pemutarSuara = new Audio(url);
+            pemutarSuara.play();
+        } catch (err) {
+            const ucapan = new SpeechSynthesisUtterance(kalimat);
+            ucapan.lang = 'id-ID';
+            ucapan.pitch = 1.6;
+            window.speechSynthesis.speak(ucapan);
+        }
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  
+  .kotak-tanya {
+    margin-top: 22px; background: #f0f9ff; border: 2px dashed #38bdf8;
+    border-radius: 18px; padding: 18px; text-align: left;
+  }
+  .baris-input-tanya { display: flex; gap: 8px; margin-top: 10px; }
+  .baris-input-tanya input {
+    flex: 1; padding: 12px 14px; border-radius: 12px;
+    border: 2px solid #bae6fd; font-size: 15px; outline: none;
+  }
+  .btn-detektif {
+    border: none; border-radius: 12px; padding: 10px 16px;
+    font-weight: bold; cursor: pointer; font-size: 15px; transition: transform 0.15s;
+  }
+  .btn-detektif:active { transform: scale(0.95); }
+</style>
+
+<script>
+  let totalBintang = parseInt(localStorage.getItem('bintangDetektif') || '0');
+
+  function dapatkanPangkat(skor) {
+    if (skor >= 100) return '🏆 Detektif Legendaris';
+    if (skor >= 50) return '🦸 Detektif Super';
+    if (skor >= 20) return '🔎 Detektif Junior';
+    return '🐣 Detektif Pemula';
+  }
+
+  function perbaruiPapanBintang() { if(typeof renderMarkasKiri==="function") renderMarkasKiri(); }
+
+  function tambahBintang(jumlah = 10) { if(typeof mainkanEfekGame==='function') mainkanEfekGame('bintang');
+    totalBintang += jumlah;
+    localStorage.setItem('bintangDetektif', totalBintang);
+    perbaruiPapanBintang();
+    if (window.confetti) confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    perbaruiPapanBintang();
+    const targetHasil = document.getElementById('hasilArea') || document.querySelector('.result-area') || document.body;
+    const observer = new MutationObserver(() => {
+      if (targetHasil.innerText.includes('Jembatan Pemahaman') && !document.getElementById('kotak-tanya-detektif')) {
+        tambahBintang(10);
+        const kotak = document.createElement('div');
+        kotak.id = 'kotak-tanya-detektif';
+        kotak.className = 'kotak-tanya';
+        kotak.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:#0369a1; font-size:17px;">💬 Tanya Kak Detektif</strong>
+            <button class="btn-detektif" style="background:#22c55e; color:white;" onclick="tambahBintang(10); this.disabled=true; this.innerText='🎉 Bintang Diklaim!'">
+              🎉 Aku Paham! (+10 ⭐)
+            </button>
+          </div>
+          <p style="margin:6px 0 0; font-size:14px; color:#0c4a6e;">Masih bingung? Ketik atau tekan mikrofon untuk bertanya langsung!</p>
+          <div class="baris-input-tanya">
+            <input type="text" id="input-pertanyaan-anak" placeholder="Contoh: Kak, kenapa jawabannya begitu?" onkeydown="if(event.key==='Enter') kirimPertanyaanDetektif()">
+            <button class="btn-detektif" id="btn-mic-anak" style="background:#f97316; color:white;" onclick="mulaiRekamSuara()" title="Tanya pakai suara">🎤</button>
+            <button class="btn-detektif" style="background:#0284c7; color:white;" onclick="kirimPertanyaanDetektif()">Kirim</button>
+          </div>
+          <div id="balasan-detektif" style="margin-top:12px; font-size:15px; color:#1e293b; line-height:1.5;"></div>
+        `;
+        targetHasil.appendChild(kotak);
+      }
+    });
+    observer.observe(targetHasil, { childList: true, subtree: true });
+  });
+
+  function mulaiRekamSuara() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) return alert('Browser ini belum mendukung mikrofon. Ketik pertanyaanmu ya!');
+    const rec = new SpeechRec();
+    rec.lang = 'id-ID';
+    const btn = document.getElementById('btn-mic-anak');
+    btn.innerText = '🔴';
+    rec.onresult = (e) => {
+      document.getElementById('input-pertanyaan-anak').value = e.results[0][0].transcript;
+      kirimPertanyaanDetektif();
+    };
+    rec.onend = () => { btn.innerText = '🎤'; };
+    rec.start();
+  }
+
+  async function kirimPertanyaanDetektif() { if(typeof mainkanEfekGame==='function') mainkanEfekGame('kirim');
+    const input = document.getElementById('input-pertanyaan-anak');
+    const balasanDiv = document.getElementById('balasan-detektif');
+    const tanya = input.value.trim();
+    if (!tanya) return;
+    input.value = '';
+    balasanDiv.innerHTML = '🔎 <em>Kak Detektif sedang berpikir...</em>';
+    const konteks = (document.getElementById('hasilArea') || document.body).innerText.slice(0, 800);
+    try {
+      const res = await fetch('http://127.0.0.1:8000/api/tanya', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pertanyaan: tanya, konteks: konteks })
+      });
+      const data = await res.json();
+      balasanDiv.innerHTML = `<div style="background:white; padding:12px 14px; border-radius:12px; border:1px solid #bae6fd;">
+        <strong>🧒 Kak Detektif:</strong> ${data.jawaban || data.detail || "Maaf, coba tanyakan sekali lagi ya!"}
+        <button class="btn-detektif" style="margin-left:8px; padding:4px 10px; background:#e0f2fe; color:#0369a1; font-size:13px;" onclick="bacakanTeks(\`${data.jawaban.replace(/`/g, '')}\`)">🔊 Ulangi</button>
+      </div>`;
+      bacakanTeks(data.jawaban);
+    } catch (err) {
+      balasanDiv.innerHTML = '<span style="color:#dc2626;">⚠️ Gagal menghubungi Kak Detektif. Pastikan server menyala.</span>';
+    }
+  }
+</script>
+<script>
+  // Generator efek suara game ceria (tanpa perlu file MP3 eksternal)
+  function mainkanEfekGame(jenis) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (jenis === 'bintang') {
+        // Suara "Cling-Ting!" ceria saat dapat bintang & konfeti
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12); // A5
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.24); // D6
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.55);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.55);
+      } else if (jenis === 'kirim') {
+        // Suara "Pop!" lembut saat kirim pertanyaan
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(720, ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      }
+    } catch (e) {}
+  }
+
+  // Sambungkan efek suara ke tambahBintang dan kirimPertanyaanDetektif
+  const _tambahBintangAsli = typeof tambahBintang === 'function' ? tambahBintang : null;
+  if (_tambahBintangAsli) {
+    window.tambahBintang = function(jumlah = 10) {
+      mainkanEfekGame('bintang');
+      _tambahBintangAsli(jumlah);
+    };
+  }
+
+  const _kirimAsli = typeof kirimPertanyaanDetektif === 'function' ? kirimPertanyaanDetektif : null;
+  if (_kirimAsli) {
+    window.kirimPertanyaanDetektif = function() {
+      mainkanEfekGame('kirim');
+      return _kirimAsli();
+    };
+  }
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+
+  body {
+    font-family: 'Fredoka', 'Segoe UI', sans-serif !important;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Motif hiasan samar di latar belakang ungu */
+  body::before {
+    content: "🔍  ⭐  📚  🚀  🧩  ✏️  🔬  🌍  🎨  💡  🏆  🔎";
+    position: fixed;
+    top: 15px; left: 15px; width: 320px; height: 100vh;
+    font-size: 38px; line-height: 2.6; letter-spacing: 14px;
+    opacity: 0.13; pointer-events: none; z-index: 0;
+    word-wrap: break-word;
+  }
+
+  #papan-skor-detektif {
+    display: none !important;
+  }
+
+  /* Panel Samping Markas Detektif di area ungu kiri */
+  .markas-sidebar {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    width: 285px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+    border: 3px solid #facc15;
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 12px 28px rgba(30, 27, 75, 0.28);
+    z-index: 50;
+    color: #1e293b;
+  }
+
+  /* Geser kontainer utama sedikit ke kanan pada layar laptop agar seimbang */
+  @media (min-width: 1120px) {
+    body > div:not(.markas-sidebar), .container, main {
+      margin-left: 325px !important;
+      margin-right: auto !important;
+    }
+  }
+
+  @media (max-width: 1119px) {
+    .markas-sidebar {
+      position: static;
+      width: auto;
+      max-width: 680px;
+      margin: 14px auto;
+    }
+  }
+
+  .avatar-pilih {
+    font-size: 26px; cursor: pointer; padding: 5px 8px;
+    border-radius: 12px; border: 2px solid transparent;
+    background: #fef9c3; transition: transform 0.15s;
+  }
+  .avatar-pilih:hover { transform: scale(1.12); }
+  .avatar-pilih.aktif { border-color: #eab308; background: #fde047; }
+
+  .progress-bg {
+    width: 100%; height: 12px; background: #fef08a;
+    border-radius: 99px; overflow: hidden; margin-top: 8px;
+    border: 1px solid #eab308;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e);
+    border-radius: 99px; transition: width 0.4s ease;
+  }
+
+  .rak-lencana {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;
+  }
+  .item-lencana {
+    background: #f1f5f9; border-radius: 12px; padding: 6px 2px;
+    text-align: center; font-size: 11px; filter: grayscale(100%); opacity: 0.45;
+    border: 1px solid #cbd5e1;
+  }
+  .item-lencana.terbuka {
+    filter: none; opacity: 1; background: #eff6ff; border-color: #60a5fa;
+    font-weight: 600; color: #1d4ed8;
+  }
+
+  .daftar-riwayat {
+    list-style: none; padding: 0; margin: 8px 0 0; font-size: 12.5px;
+  }
+  .daftar-riwayat li {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 7px 10px; margin-bottom: 6px; color: #334155;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+</style>
+
+<script>
+  const daftarAvatar = ['🕵️‍♂️', '🐱', '🤖', '🦖', '🧑‍🚀'];
+  let avatarAktif = localStorage.getItem('avatarDetektif') || '🕵️‍♂️';
+  let jumlahTanya = parseInt(localStorage.getItem('jumlahTanyaDetektif') || '0');
+  let riwayatKasus = JSON.parse(localStorage.getItem('riwayatKasusDetektif') || '[]');
+
+  function pilihAvatar(ikon) {
+    avatarAktif = ikon;
+    localStorage.setItem('avatarDetektif', ikon);
+    renderMarkasKiri();
+  }
+
+  function hitungInfoPangkat(skor) {
+    if (skor >= 100) return { nama: '🏆 Detektif Legendaris', target: 200, persen: 100, sisa: 0 };
+    if (skor >= 50) return { nama: '🦸 Detektif Super', target: 100, persen: ((skor - 50) / 50) * 100, sisa: 100 - skor };
+    if (skor >= 20) return { nama: '🔎 Detektif Junior', target: 50, persen: ((skor - 20) / 30) * 100, sisa: 50 - skor };
+    return { nama: '🐣 Detektif Pemula', target: 20, persen: (skor / 20) * 100, sisa: 20 - skor };
+  }
+
+  function renderMarkasKiri() {
+    let sb = document.getElementById('markas-sidebar-kiri');
+    if (!sb) {
+      sb = document.createElement('aside');
+      sb.id = 'markas-sidebar-kiri';
+      sb.className = 'markas-sidebar';
+      document.body.insertBefore(sb, document.body.firstChild);
+    }
+
+    const skor = parseInt(localStorage.getItem('bintangDetektif') || '0');
+    const info = hitungInfoPangkat(skor);
+
+    const tombolAvatarHtml = daftarAvatar.map(av =>
+      `<span class="avatar-pilih ${av === avatarAktif ? 'aktif' : ''}" onclick="pilihAvatar('${av}')" title="Ganti Karakter">${av}</span>`
+    ).join('');
+
+    const riwayatHtml = riwayatKasus.length
+      ? riwayatKasus.map((item, i) => `<li>🔎 ${i + 1}. ${item}</li>`).join('')
+      : '<li style="color:#94a3b8; font-style:italic;">Belum ada kasus dipindai hari ini</li>';
+
+    sb.innerHTML = `
+      <div style="text-align:center;">
+        <div style="font-size:48px; line-height:1.1;">${avatarAktif}</div>
+        <div style="font-size:12px; color:#64748b; margin-top:4px;">Pilih Karakter Agen:</div>
+        <div style="display:flex; justify-content:center; gap:5px; margin-top:6px;">${tombolAvatarHtml}</div>
+      </div>
+
+      <div style="background:#fef9c3; border:2px solid #facc15; border-radius:16px; padding:12px; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color:#854d0e; font-size:14px;">${info.nama}</strong>
+          <span style="background:#fff; padding:3px 10px; border-radius:99px; font-weight:700; color:#ca8a04; font-size:13px;">⭐ ${skor}</span>
+        </div>
+        <div class="progress-bg"><div class="progress-fill" style="width:${Math.min(100, Math.max(8, info.persen))}%"></div></div>
+        <div style="font-size:11.5px; color:#a16207; margin-top:5px; text-align:center;">
+          ${info.sisa > 0 ? `Kurang <b>${info.sisa} ⭐</b> lagi naik pangkat!` : 'Pangkat tertinggi tercapai! 🎉'}
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-size:13px; font-weight:700; color:#334155;">🏅 Rak Lencana Prestasi</div>
+        <div class="rak-lencana">
+          <div class="item-lencana ${skor >= 10 ? 'terbuka' : ''}">🥉<br>Pemula</div>
+          <div class="item-lencana ${skor >= 50 ? 'terbuka' : ''}">🦸<br>Super</div>
+          <div class="item-lencana ${jumlahTanya >= 1 ? 'terbuka' : ''}">💬<br>Kritis</div>
+          <div class="item-lencana ${skor >= 100 ? 'terbuka' : ''}">👑<br>Juara</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-size:13px; font-weight:700; color:#334155;">📓 Catatan Kasus Terakhir</div>
+        <ul class="daftar-riwayat">${riwayatHtml}</ul>
+      </div>
+    `;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderMarkasKiri();
+
+    // Rekam otomatis ringkasan soal baru & jumlah pertanyaan
+    const targetHasil = document.getElementById('hasilArea') || document.body;
+    const obsMarkas = new MutationObserver(() => {
+      const teksTarget = document.querySelector('.teks-target');
+      if (teksTarget) {
+        const ringkas = teksTarget.innerText.replace(/["\n]/g, ' ').trim().slice(0, 38);
+        if (ringkas && riwayatKasus[0] !== ringkas) {
+          riwayatKasus.unshift(ringkas);
+          riwayatKasus = riwayatKasus.slice(0, 5);
+          localStorage.setItem('riwayatKasusDetektif', JSON.stringify(riwayatKasus));
+          renderMarkasKiri();
+        }
+      }
+    });
+    obsMarkas.observe(targetHasil, { childList: true, subtree: true });
+
+    const _kirimLama = window.kirimPertanyaanDetektif;
+    if (typeof _kirimLama === 'function') {
+      window.kirimPertanyaanDetektif = function() {
+        jumlahTanya += 1;
+        localStorage.setItem('jumlahTanyaDetektif', jumlahTanya);
+        renderMarkasKiri();
+        return _kirimLama();
+      };
+    }
+  });
+</script>
+<style>
+  body {
+    background-size: cover !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    transition: background 0.6s ease !important;
+  }
+
+  /* 1. Pemula: Pemandangan Bukit Hijau, Awan Besar & Kaca Pembesar Raksasa */
+  body.tema-pemula {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1220' cy='160' r='75' fill='%23fde047' opacity='0.45'/%3E%3Cg fill='%23ffffff' opacity='0.32'%3E%3Ccircle cx='220' cy='180' r='48'/%3E%3Ccircle cx='265' cy='170' r='58'/%3E%3Ccircle cx='315' cy='185' r='45'/%3E%3Ccircle cx='920' cy='140' r='40'/%3E%3Ccircle cx='965' cy='135' r='50'/%3E%3Ccircle cx='1010' cy='145' r='38'/%3E%3C/g%3E%3Cpath d='M0,660 Q360,540 760,670 T1440,620 L1440,900 L0,900 Z' fill='%230284c7' opacity='0.45'/%3E%3Cpath d='M0,740 Q480,650 960,750 T1440,710 L1440,900 L0,900 Z' fill='%230369a1' opacity='0.65'/%3E%3Cg stroke='%23ffffff' stroke-width='18' fill='none' opacity='0.22' stroke-linecap='round'%3E%3Ccircle cx='1160' cy='520' r='110'/%3E%3Cline x1='1240' y1='600' x2='1350' y2='710' stroke-width='28'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important;
+  }
+
+  /* 2. Junior: Pemandangan Pegunungan Petualang & Kompas Besar */
+  body.tema-junior {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='240' cy='170' r='68' fill='%23fef08a' opacity='0.38'/%3E%3Cpolygon points='120,760 420,440 720,760' fill='%23047857' opacity='0.45'/%3E%3Cpolygon points='540,760 880,390 1240,760' fill='%23065f46' opacity='0.5'/%3E%3Cpath d='M0,710 Q420,620 880,720 T1440,680 L1440,900 L0,900 Z' fill='%23064e3b' opacity='0.72'/%3E%3Cg stroke='%23ffffff' stroke-width='10' fill='none' opacity='0.22'%3E%3Ccircle cx='1180' cy='250' r='115'/%3E%3Cpolygon points='1180,155 1205,250 1180,345 1155,250' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #34d399 0%, #059669 65%, #065f46 100%) !important;
+  }
+
+  /* 3. Super: Siluet Kota Markas Rahasia & Sorot Lampu Detektif */
+  body.tema-super {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Cpolygon points='1150,760 920,120 1380,120' fill='%23fde047' opacity='0.14'/%3E%3Ccircle cx='1150' cy='250' r='95' fill='%23fef08a' opacity='0.24'/%3E%3Cg fill='%231e1b4b' opacity='0.58'%3E%3Crect x='40' y='560' width='130' height='340' rx='6'/%3E%3Crect x='190' y='480' width='150' height='420' rx='6'/%3E%3Crect x='360' y='600' width='120' height='300' rx='6'/%3E%3Crect x='960' y='520' width='140' height='380' rx='6'/%3E%3Crect x='1120' y='430' width='170' height='470' rx='6'/%3E%3Crect x='1310' y='570' width='130' height='330' rx='6'/%3E%3C/g%3E%3Cg fill='%23fde047' opacity='0.35'%3E%3Crect x='220' y='520' width='24' height='32' rx='3'/%3E%3Crect x='275' y='520' width='24' height='32' rx='3'/%3E%3Crect x='220' y='580' width='24' height='32' rx='3'/%3E%3Crect x='1160' y='480' width='26' height='36' rx='3'/%3E%3Crect x='1220' y='480' width='26' height='36' rx='3'/%3E%3Crect x='1160' y='545' width='26' height='36' rx='3'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6366f1 0%, #4338ca 60%, #1e1b4b 100%) !important;
+  }
+
+  /* 4. Legendaris: Luar Angkasa, Planet Saturnus Besar & Roket Meluncur */
+  body.tema-legendaris {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%23fde047' opacity='0.45'%3E%3Ccircle cx='180' cy='150' r='5'/%3E%3Ccircle cx='420' cy='240' r='7'/%3E%3Ccircle cx='680' cy='120' r='5'/%3E%3Ccircle cx='910' cy='210' r='6'/%3E%3Ccircle cx='1320' cy='460' r='6'/%3E%3Ccircle cx='280' cy='520' r='5'/%3E%3C/g%3E%3Cg transform='translate(1140, 230)' opacity='0.36'%3E%3Ccircle cx='0' cy='0' r='92' fill='%23f59e0b'/%3E%3Cellipse cx='0' cy='0' rx='175' ry='42' fill='none' stroke='%23fde047' stroke-width='18' transform='rotate(-22)'/%3E%3C/g%3E%3Cg transform='translate(210, 620) rotate(32)' opacity='0.32' fill='%23ffffff'%3E%3Cpath d='M0,-110 C45,-50 45,40 0,95 C-45,40 -45,-50 0,-110 Z'/%3E%3Ccircle cx='0' cy='-20' r='22' fill='%23312e81'/%3E%3Cpolygon points='-35,45 -70,95 -20,80' fill='%23facc15'/%3E%3Cpolygon points='35,45 70,95 20,80' fill='%23facc15'/%3E%3C/g%3E%3Cpath d='M0,790 Q720,690 1440,790 L1440,900 L0,900 Z' fill='%23090d16' opacity='0.85'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%) !important;
+  }
+</style>
+<style id="pemandangan-3-markas">
+  /* Pemandangan Besar untuk Markas Laut (Default / Biru) */
+  body, body.markas-laut, body[data-markas="laut"] {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1240' cy='150' r='70' fill='%23ffffff' opacity='0.35'/%3E%3Cg fill='%23ffffff' opacity='0.3'%3E%3Ccircle cx='380' cy='260' r='16'/%3E%3Ccircle cx='410' cy='210' r='24'/%3E%3Ccircle cx='1060' cy='320' r='20'/%3E%3Ccircle cx='1095' cy='270' r='14'/%3E%3C/g%3E%3Cpath d='M0,640 Q360,550 720,650 T1440,610 L1440,900 L0,900 Z' fill='%230284c7' opacity='0.35'/%3E%3Cpath d='M0,740 Q480,660 960,760 T1440,720 L1440,900 L0,900 Z' fill='%230369a1' opacity='0.5'/%3E%3Cg transform='translate(1150, 520)' opacity='0.38' fill='%23ffffff'%3E%3Cellipse cx='0' cy='0' rx='95' ry='48'/%3E%3Cpolygon points='85,0 135,-35 135,35'/%3E%3Ccircle cx='-45' cy='-10' r='10' fill='%230284c7'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #bae6fd 0%, #38bdf8 55%, #0284c7 100%) !important;
+    background-size: cover, cover !important;
+    background-position: center bottom, center !important;
+    background-attachment: fixed !important;
+  }
+
+  /* Pemandangan Besar untuk Markas Rimba (Hijau) */
+  body.markas-rimba, body[data-markas="rimba"], body.tema-rimba {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1200' cy='160' r='78' fill='%23fde047' opacity='0.48'/%3E%3Cpolygon points='180,780 500,410 820,780' fill='%2315803d' opacity='0.32'/%3E%3Cpolygon points='640,780 990,360 1340,780' fill='%23166534' opacity='0.38'/%3E%3Cpath d='M0,700 Q420,600 880,710 T1440,670 L1440,900 L0,900 Z' fill='%2314532d' opacity='0.48'/%3E%3Cg fill='%2314532d' opacity='0.42'%3E%3Cpolygon points='1180,680 1230,540 1280,680'/%3E%3Cpolygon points='1240,700 1300,520 1360,700'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #dcfce7 0%, #86efac 50%, #22c55e 100%) !important;
+    background-size: cover, cover !important;
+    background-position: center bottom, center !important;
+    background-attachment: fixed !important;
+  }
+
+  /* Pemandangan Besar untuk Markas Angkasa (Ungu Malam / Galaksi) */
+  body.markas-angkasa, body[data-markas="angkasa"], body.tema-angkasa {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%23fde047' opacity='0.65'%3E%3Ccircle cx='360' cy='160' r='5'/%3E%3Ccircle cx='540' cy='260' r='7'/%3E%3Ccircle cx='780' cy='140' r='5'/%3E%3Ccircle cx='960' cy='220' r='6'/%3E%3Ccircle cx='1340' cy='460' r='6'/%3E%3Ccircle cx='420' cy='540' r='5'/%3E%3C/g%3E%3Cg transform='translate(1160, 250)' opacity='0.5'%3E%3Ccircle cx='0' cy='0' r='90' fill='%23f59e0b'/%3E%3Cellipse cx='0' cy='0' rx='175' ry='42' fill='none' stroke='%23fde047' stroke-width='18' transform='rotate(-22)'/%3E%3C/g%3E%3Cg transform='translate(410, 620) rotate(32)' opacity='0.45' fill='%23ffffff'%3E%3Cpath d='M0,-105 C42,-48 42,38 0,90 C-42,38 -42,-48 0,-105 Z'/%3E%3Ccircle cx='0' cy='-18' r='20' fill='%23312e81'/%3E%3Cpolygon points='-34,42 -68,90 -18,76' fill='%23facc15'/%3E%3Cpolygon points='34,42 68,90 18,76' fill='%23facc15'/%3E%3C/g%3E%3Cpath d='M0,790 Q720,690 1440,790 L1440,900 L0,900 Z' fill='%230f172a' opacity='0.75'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #312e81 0%, #4338ca 55%, #1e1b4b 100%) !important;
+    background-size: cover, cover !important;
+    background-position: center bottom, center !important;
+    background-attachment: fixed !important;
+  }
+</style>
+<script id="pemandangan-3-markas">
+  const KOLEKSI_BG_MARKAS = {
+    laut: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Cpolygon points='280,0 520,0 780,900 100,900' fill='%23ffffff' opacity='0.18'/%3E%3Cpolygon points='880,0 1120,0 1380,900 720,900' fill='%23ffffff' opacity='0.15'/%3E%3Cg fill='%23ffffff' opacity='0.48'%3E%3Ccircle cx='380' cy='250' r='16'/%3E%3Ccircle cx='410' cy='190' r='24'/%3E%3Ccircle cx='370' cy='130' r='12'/%3E%3Ccircle cx='1120' cy='310' r='20'/%3E%3Ccircle cx='1155' cy='240' r='14'/%3E%3C/g%3E%3Cg transform='translate(1150, 260)' opacity='0.55' fill='%23ffffff'%3E%3Cpath d='M-110,10 C-90,-55 30,-60 95,-5 C120,-25 145,-40 160,-35 C150,-10 145,5 160,25 C140,25 115,15 95,10 C40,55 -85,50 -110,10 Z'/%3E%3Ccircle cx='-65' cy='-5' r='9' fill='%230284c7'/%3E%3C/g%3E%3Cg fill='%23fde047' opacity='0.65'%3E%3Cellipse cx='440' cy='430' rx='24' ry='11'/%3E%3Cpolygon points='462,430 482,416 482,444'/%3E%3Cellipse cx='505' cy='470' rx='20' ry='9'/%3E%3Cpolygon points='523,470 540,458 540,482'/%3E%3Cellipse cx='980' cy='490' rx='26' ry='12'/%3E%3Cpolygon points='1004,490 1024,476 1024,504'/%3E%3C/g%3E%3Cpath d='M0,730 Q380,660 760,740 T1440,700 L1440,900 L0,900 Z' fill='%230369a1' opacity='0.6'/%3E%3Cg fill='none' stroke='%2334d399' stroke-width='18' stroke-linecap='round' opacity='0.7'%3E%3Cpath d='M360,860 Q330,770 365,690 Q395,620 360,550'/%3E%3Cpath d='M1260,860 Q1230,760 1265,670 Q1295,600 1260,520'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 50%, #0369a1 100%)`,
+
+    rimba: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1220' cy='150' r='78' fill='%23fef08a' opacity='0.65'/%3E%3Cg fill='none' stroke='%2314532d' stroke-width='6' stroke-linecap='round' opacity='0.5'%3E%3Cpath d='M920,190 Q940,170 960,190 Q980,170 1000,190'/%3E%3Cpath d='M1020,240 Q1035,225 1050,240 Q1065,225 1080,240'/%3E%3C/g%3E%3Cpath d='M0,660 Q360,550 740,660 T1440,610 L1440,900 L0,900 Z' fill='%2316a34a' opacity='0.45'/%3E%3Cg transform='translate(1130, 460)' fill='%2314532d' opacity='0.58'%3E%3Crect x='35' y='40' width='22' height='165' rx='8'/%3E%3Cellipse cx='42' cy='38' rx='22' ry='13'/%3E%3Cellipse cx='20' cy='195' rx='46' ry='28'/%3E%3Crect x='-15' y='210' width='12' height='95'/%3E%3Crect x='5' y='210' width='12' height='95'/%3E%3Crect x='38' y='210' width='12' height='95'/%3E%3Crect x='54' y='210' width='12' height='95'/%3E%3C/g%3E%3Cg transform='translate(430, 620)' fill='%2314532d' opacity='0.55'%3E%3Cellipse cx='0' cy='45' rx='65' ry='45'/%3E%3Ccircle cx='65' cy='35' r='32'/%3E%3Cpath d='M92,38 Q125,55 110,95 Q102,108 92,95 Q102,70 80,55'/%3E%3Cellipse cx='52' cy='35' rx='18' ry='26' fill='%2315803d'/%3E%3Crect x='-45' y='75' width='18' height='60'/%3E%3Crect x='-15' y='75' width='18' height='60'/%3E%3Crect x='25' y='75' width='18' height='60'/%3E%3Crect x='52' y='75' width='18' height='60'/%3E%3C/g%3E%3Cg fill='%2315803d' opacity='0.62'%3E%3Crect x='1310' y='520' width='34' height='360'/%3E%3Ccircle cx='1270' cy='500' r='85'/%3E%3Ccircle cx='1360' cy='480' r='95'/%3E%3Ccircle cx='1320' cy='410' r='80'/%3E%3C/g%3E%3Cpath d='M0,740 Q480,670 960,750 T1440,720 L1440,900 L0,900 Z' fill='%2314532d' opacity='0.7'/%3E%3C/svg%3E"), linear-gradient(180deg, #fef9c3 0%, #86efac 48%, #16a34a 100%)`,
+
+    angkasa: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%23fde047' opacity='0.8'%3E%3Ccircle cx='360' cy='160' r='5'/%3E%3Ccircle cx='540' cy='260' r='7'/%3E%3Ccircle cx='780' cy='140' r='5'/%3E%3Ccircle cx='960' cy='220' r='6'/%3E%3Ccircle cx='1340' cy='460' r='6'/%3E%3Ccircle cx='420' cy='540' r='5'/%3E%3C/g%3E%3Cg transform='translate(1160, 250)' opacity='0.65'%3E%3Ccircle cx='0' cy='0' r='90' fill='%23f59e0b'/%3E%3Cellipse cx='0' cy='0' rx='175' ry='42' fill='none' stroke='%23fde047' stroke-width='18' transform='rotate(-22)'/%3E%3C/g%3E%3Cg transform='translate(420, 620) rotate(32)' opacity='0.6' fill='%23ffffff'%3E%3Cpath d='M0,-105 C42,-48 42,38 0,90 C-42,38 -42,-48 0,-105 Z'/%3E%3Ccircle cx='0' cy='-18' r='20' fill='%23312e81'/%3E%3Cpolygon points='-34,42 -68,90 -18,76' fill='%23facc15'/%3E%3Cpolygon points='34,42 68,90 18,76' fill='%23facc15'/%3E%3C/g%3E%3Cpath d='M0,790 Q720,690 1440,790 L1440,900 L0,900 Z' fill='%230f172a' opacity='0.85'/%3E%3C/svg%3E"), linear-gradient(180deg, #312e81 0%, #4338ca 55%, #1e1b4b 100%)`
+  };
+
+  function paksaBgMarkas(nama) {
+    const bg = KOLEKSI_BG_MARKAS[nama] || KOLEKSI_BG_MARKAS.rimba;
+    document.body.style.setProperty('background-image', bg, 'important');
+    document.body.style.setProperty('background-size', 'cover, cover', 'important');
+    document.body.style.setProperty('background-position', 'center bottom, center', 'important');
+    document.body.style.setProperty('background-attachment', 'fixed, fixed', 'important');
+    localStorage.setItem('pilihanMarkasBg', nama);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    paksaBgMarkas(localStorage.getItem('pilihanMarkasBg') || 'rimba');
+
+    document.addEventListener('click', (e) => {
+      const tombol = e.target.closest('button, a, [role="button"], div');
+      const teks = ((tombol ? tombol.innerText : e.target.innerText) || '').toLowerCase();
+      if (teks.includes('markas laut')) setTimeout(() => paksaBgMarkas('laut'), 30);
+      else if (teks.includes('markas rimba')) setTimeout(() => paksaBgMarkas('rimba'), 30);
+      else if (teks.includes('markas angkasa')) setTimeout(() => paksaBgMarkas('angkasa'), 30);
+    }, true);
+  });
+</script>
+<style id="tema-elemen-markas">
+  /* === TEMA MARKAS LAUT (Biru Samudra) === */
+  body.tema-aktif-laut .markas-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%) !important;
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 12px 28px rgba(3, 105, 161, 0.25) !important;
+  }
+  body.tema-aktif-laut .markas-sidebar .avatar-pilih {
+    background: #e0f2fe !important;
+  }
+  body.tema-aktif-laut .markas-sidebar .avatar-pilih.aktif {
+    background: #7dd3fc !important;
+    border-color: #0284c7 !important;
+  }
+  body.tema-aktif-laut .markas-sidebar > div:nth-child(2) {
+    background: #e0f2fe !important;
+    border-color: #38bdf8 !important;
+  }
+  body.tema-aktif-laut .markas-sidebar > div:nth-child(2) strong {
+    color: #0369a1 !important;
+  }
+  body.tema-aktif-laut .markas-sidebar > div:nth-child(2) span {
+    color: #0284c7 !important;
+  }
+  body.tema-aktif-laut .markas-sidebar > div:nth-child(2) > div:last-child {
+    color: #0369a1 !important;
+  }
+  body.tema-aktif-laut .markas-sidebar .progress-bg {
+    background: #bae6fd !important;
+    border-color: #0284c7 !important;
+  }
+  body.tema-aktif-laut .markas-sidebar .progress-fill {
+    background: linear-gradient(90deg, #0284c7, #06b6d4) !important;
+  }
+  body.tema-aktif-laut button.btn-periksa-laut {
+    background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%) !important;
+    border-bottom-color: #0369a1 !important;
+    box-shadow: 0 6px 0 #0369a1, 0 10px 20px rgba(2, 132, 199, 0.35) !important;
+  }
+
+  /* === TEMA MARKAS ANGKASA (Ungu Galaksi) === */
+  body.tema-aktif-angkasa .markas-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%) !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 12px 28px rgba(49, 46, 129, 0.32) !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar .avatar-pilih {
+    background: #ede9fe !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar .avatar-pilih.aktif {
+    background: #c4b5fd !important;
+    border-color: #6d28d9 !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar > div:nth-child(2) {
+    background: #ede9fe !important;
+    border-color: #a78bfa !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar > div:nth-child(2) strong {
+    color: #4c1d95 !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar > div:nth-child(2) span {
+    color: #6d28d9 !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar > div:nth-child(2) > div:last-child {
+    color: #5b21b6 !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar .progress-bg {
+    background: #ddd6fe !important;
+    border-color: #7c3aed !important;
+  }
+  body.tema-aktif-angkasa .markas-sidebar .progress-fill {
+    background: linear-gradient(90deg, #7c3aed, #ec4899) !important;
+  }
+  body.tema-aktif-angkasa button.btn-periksa-angkasa {
+    background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%) !important;
+    border-bottom-color: #4c1d95 !important;
+    box-shadow: 0 6px 0 #4c1d95, 0 10px 20px rgba(109, 40, 217, 0.38) !important;
+  }
+</style>
+<script>
+  function sinkronWarnaElemenMarkas(nama) {
+    document.body.classList.remove('tema-aktif-laut', 'tema-aktif-rimba', 'tema-aktif-angkasa');
+    document.body.classList.add('tema-aktif-' + nama);
+
+    document.querySelectorAll('button').forEach(btn => {
+      if ((btn.innerText || '').includes('Periksa Halaman Ini')) {
+        btn.classList.remove('btn-periksa-laut', 'btn-periksa-angkasa');
+        if (nama === 'laut') btn.classList.add('btn-periksa-laut');
+        if (nama === 'angkasa') btn.classList.add('btn-periksa-angkasa');
+      }
+    });
+  }
+
+  const _paksaBgLama = typeof paksaBgMarkas === 'function' ? paksaBgMarkas : null;
+  if (_paksaBgLama) {
+    window.paksaBgMarkas = function(nama) {
+      _paksaBgLama(nama);
+      sinkronWarnaElemenMarkas(nama);
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    sinkronWarnaElemenMarkas(localStorage.getItem('pilihanMarkasBg') || 'rimba');
+  });
+</script>
+
+
+<div id="fitur-tanya-bebas-wrap"></div>
+<style>
+  .tab-mode-belajar {
+    display: flex; gap: 8px; margin: 16px 0 12px;
+    background: #f1f5f9; padding: 5px; border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .btn-tab-mode {
+    flex: 1; padding: 9px 10px; border: none; border-radius: 10px;
+    font-family: inherit; font-weight: 700; font-size: 13.5px;
+    cursor: pointer; background: transparent; color: #64748b;
+    transition: all 0.2s;
+  }
+  .btn-tab-mode.aktif {
+    background: #ffffff; color: #0f172a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  #panel-tanya-bebas {
+    display: none; margin-top: 8px;
+  }
+  #input-tanya-bebas {
+    width: 100%; min-height: 115px; padding: 12px;
+    border: 2px dashed #93c5fd; border-radius: 16px;
+    font-family: inherit; font-size: 14.5px; resize: vertical;
+    box-sizing: border-box; background: #f8fafc; color: #1e293b;
+  }
+  #input-tanya-bebas:focus {
+    outline: none; border-color: #3b82f6; background: #ffffff;
+  }
+  #btn-kirim-tanya-bebas {
+    width: 100%; margin-top: 12px; padding: 13px; border: none;
+    border-radius: 16px; font-family: inherit; font-size: 16px;
+    font-weight: 700; color: #fff; cursor: pointer;
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 5px 0 #1d4ed8;
+  }
+</style>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // Cari tombol "Periksa Halaman Ini" lalu naik ke kartu putih pembungkusnya
+    const btnPeriksa = Array.from(document.querySelectorAll('button')).find(b =>
+      (b.innerText || '').includes('Periksa Halaman Ini')
+    );
+    if (!btnPeriksa) return;
+
+    // Cari elemen induk yang berisi "Pilih Kelasmu" DAN "Foto Halaman Buku"
+    let kartuKiri = btnPeriksa.parentElement;
+    while (kartuKiri && !(kartuKiri.innerText || '').includes('Pilih Kelasmu')) {
+      kartuKiri = kartuKiri.parentElement;
+    }
+    if (!kartuKiri) return;
+
+    // Cari judul "2 Foto Halaman Buku" di dalam kartu kiri tersebut
+    const labelFoto = Array.from(kartuKiri.querySelectorAll('*')).find(el =>
+      el.children.length === 0 && (el.textContent || '').trim().includes('Foto Halaman Buku')
+    );
+    if (!labelFoto) return;
+
+    // Kumpulkan semua elemen mulai dari judul "2 Foto Halaman Buku" sampai ke bawah di dalam kartu kiri
+    let titikSisip = labelFoto;
+    while (titikSisip.parentElement !== kartuKiri) {
+      titikSisip = titikSisip.parentElement;
+    }
+
+    const bagianFoto = [];
+    let el = titikSisip;
+    while (el) {
+      bagianFoto.push(el);
+      el = el.nextElementSibling;
+    }
+
+    const tabBar = document.createElement('div');
+    tabBar.className = 'tab-mode-belajar';
+    tabBar.innerHTML = `
+      <button type="button" class="btn-tab-mode aktif" id="tab-mode-foto">📸 Foto Buku</button>
+      <button type="button" class="btn-tab-mode" id="tab-mode-tanya">💬 Tanya Bebas AI</button>
+    `;
+
+    const panelTanya = document.createElement('div');
+    panelTanya.id = 'panel-tanya-bebas';
+    panelTanya.innerHTML = `
+      <div style="font-weight:700; font-size:14px; color:#334155; margin-bottom:6px;">✍️ Ketik Pertanyaan atau Soalmu:</div>
+      <textarea id="input-tanya-bebas" placeholder="Contoh: Kak, jelaskan apa itu fotosintesis? atau Berapa hasil dari -4 dikurangi 7?"></textarea>
+      <button type="button" id="btn-kirim-tanya-bebas">🔎 Tanya Kak Detektif</button>
+    `;
+
+    // Sisipkan tabBar dan panelTanya tepat di dalam kartuKiri sebelum bagianFoto
+    kartuKiri.insertBefore(tabBar, titikSisip);
+    kartuKiri.insertBefore(panelTanya, titikSisip);
+
+    const tabFoto = document.getElementById('tab-mode-foto');
+    const tabTanya = document.getElementById('tab-mode-tanya');
+
+    tabFoto.onclick = () => {
+      tabFoto.classList.add('aktif'); tabTanya.classList.remove('aktif');
+      bagianFoto.forEach(item => item.style.display = '');
+      panelTanya.style.display = 'none';
+    };
+    tabTanya.onclick = () => {
+      tabTanya.classList.add('aktif'); tabFoto.classList.remove('aktif');
+      bagianFoto.forEach(item => item.style.display = 'none');
+      panelTanya.style.display = 'block';
+    };
+
+    document.getElementById('btn-kirim-tanya-bebas').onclick = async () => {
+      const teks = document.getElementById('input-tanya-bebas').value.trim();
+      if (!teks) return alert('Tulis dulu pertanyaanmu ya, Agen Cilik!');
+      if (typeof mainkanEfekGame === 'function') mainkanEfekGame('kirim');
+
+      const btn = document.getElementById('btn-kirim-tanya-bebas');
+      btn.innerText = '⏳ Kak Detektif sedang berpikir...';
+      btn.disabled = true;
+
+      const tombolKelasList = Array.from(kartuKiri.querySelectorAll('button')).filter(b => /^Kelas\s*\d$/i.test((b.innerText || '').trim()));
+const kelasAktifEl = tombolKelasList.find(b => {
+  const st = getComputedStyle(b);
+  return b.classList.contains('active') || b.classList.contains('selected') || parseFloat(st.borderWidth) >= 2 || (st.backgroundColor !== 'rgb(255, 255, 255)' && st.backgroundColor !== 'rgba(0, 0, 0, 0)');
+});
+const kelas = kelasAktifEl ? kelasAktifEl.innerText.replace(/\D/g, '') : '4';
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/tanya-bebas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pertanyaan: teks, kelas: kelas })
+        });
+        const data = await res.json();
+        const hasilArea = document.getElementById('hasilArea') || kartuKiri.nextElementSibling;
+        const jawabanBersih = (data.jawaban || '').replace(/'/g, "\\'").replace(/\n/g, ' ');
+
+        hasilArea.innerHTML = `
+          <div style="background:#ffffff; border-radius:22px; padding:22px; box-shadow:0 10px 25px rgba(0,0,0,0.08); text-align:left;">
+            <div style="font-size:13px; color:#64748b; font-weight:700;">💬 Pertanyaan Agen Cilik (Kelas ${kelas}):</div>
+            <div class="teks-target" style="background:#f8fafc; border-left:4px solid #3b82f6; padding:10px 14px; border-radius:10px; margin:8px 0 14px; font-weight:600; color:#1e293b;">"${teks}"</div>
+            <div style="font-size:15px; line-height:1.65; color:#1e293b; white-space:pre-line;">${data.jawaban || data.detail || "Maaf, coba tanyakan sekali lagi ya!"}</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+              <button type="button" onclick="if(typeof bacakanTeks==='function') bacakanTeks('${jawabanBersih}')" style="background:#0284c7; color:#fff; border:none; padding:10px 16px; border-radius:12px; font-weight:700; cursor:pointer;">🔊 Dengarkan</button>
+              <button type="button" onclick="if(typeof tambahBintang==='function') tambahBintang(10); this.disabled=true; this.innerText='✅ Bintang Diklaim!';" style="background:#16a34a; color:#fff; border:none; padding:10px 16px; border-radius:12px; font-weight:700; cursor:pointer;">🎉 Aku Paham! (+10 ⭐)</button>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        alert('Gagal terhubung ke server Kak Detektif. Pastikan tab server hitam masih menyala ya!');
+      } finally {
+        btn.innerText = '🔎 Tanya Kak Detektif';
+        btn.disabled = false;
+      }
+    };
+  });
+</script>
+<style id="warna-tanya-bebas-markas">
+  /* Markas Rimba: Oranye Ceria (serasi dengan tombol utama Rimba) */
+  body.tema-aktif-rimba #input-tanya-bebas {
+    border-color: #fdba74 !important;
+    background: #fffbeb !important;
+  }
+  body.tema-aktif-rimba #input-tanya-bebas:focus {
+    border-color: #f97316 !important;
+    background: #ffffff !important;
+  }
+  body.tema-aktif-rimba #btn-kirim-tanya-bebas {
+    background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%) !important;
+    box-shadow: 0 5px 0 #c2410c !important;
+  }
+
+  /* Markas Angkasa: Ungu Galaksi */
+  body.tema-aktif-angkasa #input-tanya-bebas {
+    border-color: #c4b5fd !important;
+    background: #f5f3ff !important;
+  }
+  body.tema-aktif-angkasa #input-tanya-bebas:focus {
+    border-color: #7c3aed !important;
+    background: #ffffff !important;
+  }
+  body.tema-aktif-angkasa #btn-kirim-tanya-bebas {
+    background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%) !important;
+    box-shadow: 0 5px 0 #4c1d95 !important;
+  }
+</style>
+<style id="sembunyi-choose-file">
+  input[type="file"] {
+    display: none !important;
+  }
+</style>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
